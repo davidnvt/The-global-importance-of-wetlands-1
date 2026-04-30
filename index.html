@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The global importance of wetlands | Interactive Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f2f5f9; height: 100vh; overflow: hidden; font-size: 14px; color: #1e2a3e; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #e9edf2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-panel { width: 55%; background: #ffffff; overflow-y: auto; padding: 28px 32px; box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02); border-right: 1px solid #e6edf4; }
+        .quiz-panel { width: 45%; background: #f8fafd; overflow-y: auto; padding: 24px 28px; }
+        .reading-panel h1 { font-size: 1.8rem; font-weight: 700; color: #0b2b3b; margin-bottom: 0.25rem; letter-spacing: -0.3px; display: flex; align-items: center; gap: 12px; }
+        .reading-panel h1 i { color: #2c7da0; font-size: 1.6rem; }
+        .reading-panel .passage-meta { font-size: 0.75rem; color: #5b7a9a; border-bottom: 1px solid #e9edf2; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .reading-panel p { font-size: 0.85rem; line-height: 1.65; color: #1e2f3c; margin-bottom: 1rem; text-align: justify; }
+        .section-letter { font-weight: 800; color: #2c7da0; margin-right: 6px; background: #eef4fa; padding: 2px 8px; border-radius: 20px; font-size: 0.8rem; display: inline-block; }
+        .brand-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; background: white; padding: 8px 16px; border-radius: 60px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); width: fit-content; }
+        .brand-header i { font-size: 1.3rem; color: #2c7da0; }
+        .brand-header span { font-weight: 700; color: #1f5068; font-size: 0.85rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0.3rem 0 0.8rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 4px 12px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 0.8rem; }
+        .brand-link:hover { background: #e6edf4; color: #0b4b63; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 8px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid #e6b422; }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid #2c9c6e; }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid #d45c8c; }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid #9b59b6; }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 10px 14px; width: 280px; max-width: 85vw; font-size: 0.7rem; line-height: 1.4; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 4px; font-size: 0.8rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 4px; }
+        .dynamic-tooltip .synonym { margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 4px; color: #b9e6c9; font-size: 0.65rem; }
+        .legend { display: flex; justify-content: center; gap: 0.8rem; margin: 0.8rem 0 1.2rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.4rem 0.8rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.65rem; padding: 2px 8px; border-radius: 40px; background: white; }
+        .dot span { width: 8px; height: 8px; border-radius: 20px; display: inline-block; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 0.5rem; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04); font-size: 0.68rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 8px 6px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+        .vocab-table td { padding: 8px 6px; border-bottom: 1px solid #eef2f8; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 6px; border-radius: 20px; font-size: 0.6rem; font-weight: 600; margin-left: 4px; }
+        .quiz-card { background: white; border-radius: 20px; margin-bottom: 28px; padding: 20px 24px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02); border: 1px solid #eef2f8; }
+        .section-title { font-size: 1rem; font-weight: 700; color: #0b3b4f; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #2c9c6e; display: inline-block; }
+        .instruction { background: #f0f6fa; padding: 12px 16px; border-radius: 16px; font-size: 0.75rem; color: #2c4e6e; margin-bottom: 20px; line-height: 1.45; border-left: 3px solid #2c9c6e; }
+        .matching-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.7rem; background: white; border-radius: 16px; overflow: auto; display: block; }
+        .matching-table th, .matching-table td { border: 1px solid #e2e9f0; padding: 10px 6px; text-align: center; vertical-align: middle; }
+        .matching-table th:first-child, .matching-table td:first-child { text-align: left; background: #fefaf0; font-weight: 600; width: 32%; }
+        .matching-table th { background: #f1f5f9; font-weight: 700; font-size: 0.7rem; }
+        .radio-cell input { width: 16px; height: 16px; cursor: pointer; accent-color: #2c9c6e; margin: 0; }
+        .completion-card { background: #ffffff; border-radius: 20px; margin-bottom: 20px; padding: 16px 20px; border: 1px solid #eef2f8; transition: all 0.2s; }
+        .completion-sentence { font-weight: 500; font-size: 0.85rem; color: #1e2f3c; line-height: 1.6; display: inline; white-space: normal; }
+        .inline-blank { display: inline-block; min-width: 130px; margin: 0 4px; vertical-align: middle; }
+        .inline-blank input { width: 100%; padding: 6px 10px; border: 1px solid #d0dee9; border-radius: 40px; font-family: 'Inter', monospace; font-size: 0.8rem; background: #fefefe; transition: 0.2s; text-align: center; }
+        .inline-blank input:focus { outline: none; border-color: #2c9c6e; box-shadow: 0 0 0 2px rgba(44,156,110,0.1); }
+        .inline-blank input:disabled { background: #f5f7fb; color: #5b7a9a; }
+        .explanation-box { background: #fef8e7; border-radius: 16px; padding: 12px 16px; font-size: 0.7rem; margin-top: 12px; border-left: 4px solid #f4b942; display: none; line-height: 1.45; color: #3a5a78; }
+        .explanation-box.show { display: block; }
+        .people-match-item { display: flex; align-items: flex-start; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+        .people-statement { flex: 3; font-size: 0.78rem; background: #faf9fe; padding: 8px 14px; border-radius: 20px; line-height: 1.45; }
+        .people-select { width: 220px; padding: 8px 10px; border-radius: 40px; border: 1px solid #cbd5e1; background: white; font-size: 0.75rem; font-weight: 500; cursor: pointer; }
+        .btn-submit { background: #2c7da0; color: white; border: none; padding: 12px 20px; border-radius: 60px; font-weight: 600; font-size: 0.85rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 16px; }
+        .btn-submit:hover { background: #1f5e7e; transform: translateY(-1px); }
+        .btn-submit:disabled { background: #b9cfdf; cursor: not-allowed; }
+        .score-area { background: #ffffff; border-radius: 60px; padding: 8px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border: 1px solid #e2edf5; }
+        .score-badge { background: #2c9c6e; color: white; padding: 4px 14px; border-radius: 60px; font-weight: 700; font-size: 0.85rem; }
+        .reset-quiz { background: #f0f4f9; border: 1px solid #d0dee9; color: #2c5a6e; border-radius: 60px; padding: 5px 16px; cursor: pointer; font-size: 0.75rem; font-weight: 500; transition: 0.2s; }
+        .reset-quiz:hover { background: #e6edf4; }
+        .toast-msg { position: fixed; bottom: 20px; right: 20px; background: #1e2f3c; color: #ffecb3; padding: 8px 16px; border-radius: 40px; font-size: 0.7rem; z-index: 2000; animation: fadeOut 2s forwards; }
+        @keyframes fadeOut { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+        .table-wrapper { overflow-x: auto; margin: 12px 0; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-panel, .quiz-panel { width: 100%; height: auto; border-right: none; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-globe-americas"></i>
+            <span>IELTS ACADEMIC READING</span>
+            <i class="fas fa-water"></i>
+        </div>
+        <h1><i class="fas fa-leaf"></i> The global importance of <span class="v b1" data-word="wetland" data-level="b1">wetlands</span></h1>
+        <div class="brand-group">
+            <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank">
+                <i class="fab fa-facebook"></i> Nguyễn Văn Thắng - IELTS Academic Hub
+            </a>
+        </div>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 14–26</span>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: #e6b422;"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: #2c9c6e;"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: #d45c8c;"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: #9b59b6;"></span> C2 (Proficient)</div>
+        </div>
+        
+        <p><span class="section-letter">A</span> <span class="v b1" data-word="wetland" data-level="b1">Wetlands</span> are areas where water <span class="v b1" data-word="cover" data-level="b1">covers</span> the soil, or is <span class="v b1" data-word="present" data-level="b1">present</span> either at or near the <span class="v b1" data-word="surface" data-level="b1">surface</span> of the soil, for all or part of the year. These are complex <span class="v b1" data-word="ecosystem" data-level="b1">ecosystems</span>, rich in unique plant and animal life. But according to the World Wide Fund for Nature (WWFN), half of the world's wetlands have disappeared since 1990 — converted or destroyed for <span class="v b1" data-word="commercial" data-level="b1">commercial</span> development, <span class="v b2" data-word="drainage" data-level="b2">drainage</span> <span class="v b2" data-word="scheme" data-level="b2">schemes</span> and the <span class="v b2" data-word="extraction" data-level="b2">extraction</span> of <span class="v b2" data-word="mineral" data-level="b2">minerals</span> and <span class="v b2" data-word="peat" data-level="b2">peat</span>. Many of those that remain have been damaged by agricultural <span class="v b2" data-word="pesticide" data-level="b2">pesticides</span> and <span class="v b2" data-word="fertilizer" data-level="b2">fertilisers</span>, industrial <span class="v b2" data-word="pollutant" data-level="b2">pollutants</span>, and construction works.</p>
+        
+        <p><span class="section-letter">B</span> Throughout history, humans have <span class="v b1" data-word="gather" data-level="b1">gathered</span> around wetlands, and their <span class="v b1" data-word="fertile" data-level="b1">fertile</span> ecosystems have played an important part in human development. Consequently, they are of <span class="v b2" data-word="considerable" data-level="b2">considerable</span> <span class="v b1" data-word="religious" data-level="b1">religious</span>, historical and <span class="v b1" data-word="archaeological" data-level="b1">archaeological</span> value to many communities around the world. 'Wetlands directly support the <span class="v b2" data-word="livelihood" data-level="b2">livelihoods</span> and <span class="v b2" data-word="well-being" data-level="b2">well-being</span> of millions of people,' says Dr Matthew McCartney, <span class="v b2" data-word="principal" data-level="b2">principal</span> researcher and <span class="v b2" data-word="hydrologist" data-level="b2">hydrologist</span> at the International Water Management Institute (IWMI). 'In many developing countries, large numbers of people are dependent on wetland agriculture for their livelihoods.'</p>
+        
+        <p><span class="section-letter">C</span> They also serve a crucial environmental purpose. 'Wetlands are one of the key tools in <span class="v c1" data-word="mitigate" data-level="c1">mitigating</span> climate change across the planet,' says Pieter van Eijk, head of Climate Adaptation at Wetlands International (WI), pointing to their use as <span class="v b2" data-word="buffer" data-level="b2">buffers</span> that protect <span class="v b2" data-word="coastal" data-level="b2">coastal</span> areas from sea-level rise and extreme weather events such as <span class="v b2" data-word="hurricane" data-level="b2">hurricanes</span> and <span class="v b2" data-word="flooding" data-level="b2">flooding</span>. Wetland coastal forests provide food and water, as well as <span class="v b2" data-word="shelter" data-level="b2">shelter</span> from storms, and WI and other <span class="v b2" data-word="agency" data-level="b2">agencies</span> are working to <span class="v b2" data-word="restore" data-level="b2">restore</span> those forests which have been lost. 'It can be as simple as planting a few trees per hectare to create <span class="v b2" data-word="shade" data-level="b2">shade</span> and substantially change a microclimate,' he says. '<span class="v b2" data-word="implement" data-level="b2">Implementing</span> climate change projects isn't so much about money.'</p>
+        
+        <p><span class="section-letter">D</span> The world's wetlands are, unfortunately, rich sources for in-demand <span class="v b2" data-word="commodity" data-level="b2">commodities</span>, such as <span class="v b2" data-word="palm oil" data-level="b2">palm oil</span> and <span class="v b2" data-word="pulpwood" data-level="b2">pulpwood</span>. <span class="v b2" data-word="peat" data-level="b2">Peatlands</span> — wetlands with a <span class="v b2" data-word="waterlogged" data-level="b2">waterlogged</span> organic soil layer — are particularly targeted. When peatlands are <span class="v b2" data-word="drained" data-level="b2">drained</span> for <span class="v b2" data-word="cultivation" data-level="b2">cultivation</span>, they become net carbon <span class="v b2" data-word="emitters" data-level="b2">emitters</span> instead of active carbon stores, and, according to Marcel Silvius, head of Climate-smart Land-use at WI, this practice causes six per cent of all global carbon emissions. The clearance of peatlands for planting also increases the risk of forest fires, which release huge amounts of CO₂. 'We're seeing huge peatland forests with extremely high biodiversity value being lost for a few decades of oil palm revenues,' says Silvius.</p>
+        
+        <p><span class="section-letter">E</span> The damage starts when logging companies arrive to clear the trees. They dig <span class="v b2" data-word="ditch" data-level="b2">ditches</span> to enter the <span class="v b2" data-word="peat swamps" data-level="b2">peat swamps</span> by boat and then float the logs out the same way. These are then used to <span class="v b2" data-word="drain water out" data-level="b2">drain water out</span> of the peatlands to allow for the planting of corn, oil palms or pulpwood trees. Once the water has drained away, bacteria and fungi then break down the carbon in the <span class="v b2" data-word="peat" data-level="b2">peat</span> and turn it into CO₂ and methane. Meanwhile, the remainder of the <span class="v b2" data-word="solid matter" data-level="b2">solid matter</span> in the peat starts to move downwards, in a process known as <span class="v b2" data-word="subsidence" data-level="b2">subsidence</span>. Peat <span class="v b2" data-word="comprise" data-level="b2">comprises</span> 90 per cent water, so this is one of the most <span class="v c1" data-word="alarming consequences" data-level="c1">alarming consequences</span> of peatland clearances. 'In the tropics, peat <span class="v b2" data-word="subside" data-level="b2">subsides</span> at about four centimetres a year, so within half a century, very large landscapes on Sumatra and Borneo will become flooded as the peat drops below water level,' says Silvius. 'It's a huge <span class="v c1" data-word="catastrophe" data-level="c1">catastrophe</span> that's in preparation. Some provinces will lose 40 per cent of their landmass.'</p>
+        
+        <p><span class="section-letter">F</span> And while these industries affect wetlands in ways that can easily be documented, Dr Dave Tickner of the WWFN believes that more <span class="v c1" data-word="subtle" data-level="c1">subtle</span> impacts can be even more <span class="v c1" data-word="devastating" data-level="c1">devastating</span>. '<span class="v b2" data-word="sediment run-off" data-level="b2">Sediment run-off</span> and fertilisers can be pretty <span class="v b1" data-word="invisible" data-level="b1">invisible</span>,' says Tickner. 'Over-extraction of water is equally invisible. You do get shock stories about rivers running red, or even catching fire, but there's seldom one big impact that really hurts a wetland.' Tickner does not <span class="v b2" data-word="blame" data-level="b2">blame</span> anyone for <span class="v b2" data-word="deliberate" data-level="b2">deliberate</span> damage, however. 'I've worked on wetland issues for 20 years and have never met anybody who wanted to damage a wetland,' he says. 'It isn't something that people generally set out to do. Quite often, the effects simply come from people trying to make a living.'</p>
+        
+        <p><span class="section-letter">G</span> Silvius also <span class="v c1" data-word="acknowledge" data-level="c1">acknowledges</span> the importance of income <span class="v b2" data-word="generation" data-level="b2">generation</span>. 'It's not that we just want to restore the biodiversity of wetlands — which we do — but we recognise there's a need to provide an income for local people.' This approach is supported by IWMI. 'The idea is that people in a developing country will only protect wetlands if they value and profit from them,' says McCartney. 'For <span class="v c1" data-word="sustainability" data-level="c1">sustainability</span>, it's essential that local people are involved in wetland planning and decision making and have clear <span class="v b2" data-word="rights" data-level="b2">rights</span> to use wetlands.'</p>
+        
+        <p><span class="section-letter">H</span> The <span class="v b2" data-word="fortune" data-level="b2">fortunes</span> of wetlands would be improved, Silvius suggests, if more governments recognised their long-term value. 'Different governments have different attitudes,' he says, and goes on to explain that some countries place a high <span class="v b2" data-word="priority" data-level="b2">priority</span> on restoring wetlands, while others still deny the issue. McCartney is <span class="v c1" data-word="cautiously optimistic" data-level="c1">cautiously optimistic</span>, however. 'Awareness of the importance of wetlands is growing,' he says. 'It's true that wetland <span class="v c1" data-word="degradation" data-level="c1">degradation</span> still continues at a <span class="v b2" data-word="rapid" data-level="b2">rapid</span> pace, but my <span class="v b1" data-word="impression" data-level="b1">impression</span> is that things are slowly changing.'</p>
+
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ================= VOCABULARY DATABASE =================
+    const vocabulary = [
+        { w: "wetland", lvl: "b1", en: "land consisting of marshes or swamps", vn: "đất ngập nước", syn: "marsh, bog, swamp", ipa: "/ˈwet.lənd/" },
+        { w: "present", lvl: "b1", en: "existing or occurring now", vn: "hiện diện, có mặt", syn: "existing, current", ipa: "/ˈprez.ənt/" },
+        { w: "surface", lvl: "b1", en: "the outside or top layer", vn: "bề mặt", syn: "top, exterior", ipa: "/ˈsɜː.fɪs/" },
+        { w: "ecosystem", lvl: "b1", en: "biological community", vn: "hệ sinh thái", syn: "biome, environment", ipa: "/ˈiː.kəʊ.sɪs.təm/" },
+        { w: "commercial", lvl: "b1", en: "related to buying/selling", vn: "thương mại", syn: "trade, business", ipa: "/kəˈmɜː.ʃəl/" },
+        { w: "drainage", lvl: "b2", en: "process of removing water", vn: "sự thoát nước", syn: "draining, runoff", ipa: "/ˈdreɪ.nɪdʒ/" },
+        { w: "scheme", lvl: "b2", en: "systematic plan", vn: "kế hoạch", syn: "plan, project", ipa: "/skiːm/" },
+        { w: "extraction", lvl: "b2", en: "removing something", vn: "khai thác", syn: "removal, mining", ipa: "/ɪkˈstræk.ʃən/" },
+        { w: "mineral", lvl: "b2", en: "natural solid substance", vn: "khoáng sản", syn: "ore, deposit", ipa: "/ˈmɪn.ər.əl/" },
+        { w: "peat", lvl: "b2", en: "decomposed vegetation", vn: "than bùn", syn: "turf, bog", ipa: "/piːt/" },
+        { w: "pesticide", lvl: "b2", en: "substance for destroying pests", vn: "thuốc trừ sâu", syn: "insecticide", ipa: "/ˈpes.tɪ.saɪd/" },
+        { w: "fertilizer", lvl: "b2", en: "substance for plant growth", vn: "phân bón", syn: "compost", ipa: "/ˈfɜː.tɪ.laɪ.zər/" },
+        { w: "pollutant", lvl: "b2", en: "substance that pollutes", vn: "chất ô nhiễm", syn: "contaminant", ipa: "/pəˈluː.tənt/" },
+        { w: "gather", lvl: "b1", en: "come together", vn: "tụ họp", syn: "assemble", ipa: "/ˈɡæð.ər/" },
+        { w: "fertile", lvl: "b1", en: "rich in nutrients", vn: "màu mỡ", syn: "productive", ipa: "/ˈfɜː.taɪl/" },
+        { w: "religious", lvl: "b1", en: "relating to religion", vn: "tôn giáo", syn: "spiritual", ipa: "/rɪˈlɪdʒ.əs/" },
+        { w: "archaeological", lvl: "b1", en: "related to archaeology", vn: "khảo cổ", syn: "historic", ipa: "/ˌɑː.ki.əˈlɒdʒ.ɪ.kəl/" },
+        { w: "livelihood", lvl: "b2", en: "means of living", vn: "sinh kế", syn: "income", ipa: "/ˈlaɪv.li.hʊd/" },
+        { w: "well-being", lvl: "b2", en: "state of comfort", vn: "hạnh phúc", syn: "welfare", ipa: "/ˌwelˈbiː.ɪŋ/" },
+        { w: "cover", lvl: "b1", en: "to place over", vn: "bao phủ", syn: "blanket", ipa: "/ˈkʌv.ər/" },
+        { w: "considerable", lvl: "b2", en: "large or important", vn: "đáng kể", syn: "significant", ipa: "/kənˈsɪd.ər.ə.bəl/" },
+        { w: "principal", lvl: "b2", en: "main, most important", vn: "chính", syn: "primary", ipa: "/ˈprɪn.sə.pəl/" },
+        { w: "hydrologist", lvl: "b2", en: "water scientist", vn: "nhà thủy văn", syn: "water expert", ipa: "/haɪˈdrɒl.ə.dʒɪst/" },
+        { w: "palm oil", lvl: "b2", en: "oil from palm fruit", vn: "dầu cọ", syn: "palm fat", ipa: "phrase" },
+        { w: "pulpwood", lvl: "b2", en: "wood for paper", vn: "gỗ bột giấy", syn: "timber", ipa: "/ˈpʌlp.wʊd/" },
+        { w: "emitters", lvl: "b2", en: "things that release", vn: "nguồn phát thải", syn: "dischargers", ipa: "/iˈmɪt.ərz/" },
+        { w: "peat swamps", lvl: "b2", en: "swampy peat areas", vn: "đầm lầy than bùn", syn: "bog", ipa: "phrase" },
+        { w: "subsidence", lvl: "b2", en: "sinking ground", vn: "sụt lún", syn: "settlement", ipa: "/səbˈsaɪ.dəns/" },
+        { w: "comprise", lvl: "b2", en: "consist of", vn: "bao gồm", syn: "contain", ipa: "/kəmˈpraɪz/" },
+        { w: "alarming consequences", lvl: "c1", en: "worrying results", vn: "hậu quả đáng báo động", syn: "disturbing outcomes", ipa: "phrase" },
+        { w: "subside", lvl: "b2", en: "sink to lower level", vn: "lún xuống", syn: "settle", ipa: "/səbˈsaɪd/" },
+        { w: "mitigate", lvl: "c1", en: "make less severe", vn: "giảm nhẹ", syn: "alleviate", ipa: "/ˈmɪt.ɪ.ɡeɪt/" },
+        { w: "buffer", lvl: "b2", en: "protective barrier", vn: "vùng đệm", syn: "cushion", ipa: "/ˈbʌf.ər/" },
+        { w: "coastal", lvl: "b2", en: "relating to coast", vn: "ven biển", syn: "shoreline", ipa: "/ˈkəʊ.stəl/" },
+        { w: "hurricane", lvl: "b2", en: "violent tropical storm", vn: "bão lớn", syn: "cyclone", ipa: "/ˈhʌr.ɪ.kən/" },
+        { w: "flooding", lvl: "b2", en: "covering with water", vn: "ngập lụt", syn: "inundation", ipa: "/ˈflʌd.ɪŋ/" },
+        { w: "shelter", lvl: "b2", en: "protection", vn: "nơi trú ẩn", syn: "refuge", ipa: "/ˈʃel.tər/" },
+        { w: "agency", lvl: "b2", en: "organization", vn: "cơ quan", syn: "bureau", ipa: "/ˈeɪ.dʒən.si/" },
+        { w: "restore", lvl: "b2", en: "bring back", vn: "phục hồi", syn: "repair", ipa: "/rɪˈstɔːr/" },
+        { w: "shade", lvl: "b2", en: "darkness from sun", vn: "bóng râm", syn: "shadow", ipa: "/ʃeɪd/" },
+        { w: "implement", lvl: "b2", en: "put into effect", vn: "thực hiện", syn: "execute", ipa: "/ˈɪm.plɪ.ment/" },
+        { w: "commodity", lvl: "b2", en: "raw material", vn: "hàng hóa", syn: "goods", ipa: "/kəˈmɒd.ə.ti/" },
+        { w: "waterlogged", lvl: "b2", en: "saturated with water", vn: "ngập nước", syn: "soaked", ipa: "/ˈwɔː.tə.lɒɡd/" },
+        { w: "drained", lvl: "b2", en: "emptied of water", vn: "thoát nước", syn: "emptied", ipa: "/dreɪnd/" },
+        { w: "cultivation", lvl: "b2", en: "growing crops", vn: "canh tác", syn: "farming", ipa: "/ˌkʌl.tɪˈveɪ.ʃən/" },
+        { w: "ditch", lvl: "b2", en: "narrow channel", vn: "mương", syn: "trench", ipa: "/dɪtʃ/" },
+        { w: "drain water out", lvl: "b2", en: "remove water", vn: "thoát nước ra", syn: "evacuate", ipa: "phrase" },
+        { w: "solid matter", lvl: "b2", en: "non-liquid material", vn: "chất rắn", syn: "solid", ipa: "phrase" },
+        { w: "catastrophe", lvl: "c1", en: "sudden disaster", vn: "thảm họa", syn: "calamity", ipa: "/kəˈtæs.trə.fi/" },
+        { w: "subtle", lvl: "c1", en: "difficult to detect", vn: "tinh tế", syn: "faint", ipa: "/ˈsʌt.əl/" },
+        { w: "devastating", lvl: "c1", en: "causing severe damage", vn: "tàn phá", syn: "destructive", ipa: "/ˈdev.ə.steɪ.tɪŋ/" },
+        { w: "sediment run-off", lvl: "b2", en: "flow of eroded soil", vn: "dòng chảy trầm tích", syn: "soil wash", ipa: "phrase" },
+        { w: "invisible", lvl: "b1", en: "cannot be seen", vn: "vô hình", syn: "hidden", ipa: "/ɪnˈvɪz.ə.bəl/" },
+        { w: "blame", lvl: "b2", en: "assign responsibility", vn: "đổ lỗi", syn: "accuse", ipa: "/bleɪm/" },
+        { w: "deliberate", lvl: "b2", en: "intentional", vn: "cố ý", syn: "willful", ipa: "/dɪˈlɪb.ər.ət/" },
+        { w: "acknowledge", lvl: "c1", en: "admit truth", vn: "thừa nhận", syn: "recognize", ipa: "/əkˈnɒl.ɪdʒ/" },
+        { w: "generation", lvl: "b2", en: "production", vn: "sự tạo ra", syn: "creation", ipa: "/ˌdʒen.əˈreɪ.ʃən/" },
+        { w: "sustainability", lvl: "c1", en: "ability to maintain", vn: "bền vững", syn: "durability", ipa: "/səˌsteɪ.nəˈbɪl.ə.ti/" },
+        { w: "rights", lvl: "b2", en: "entitlements", vn: "quyền lợi", syn: "liberties", ipa: "/raɪts/" },
+        { w: "fortune", lvl: "b2", en: "luck or wealth", vn: "vận may", syn: "wealth", ipa: "/ˈfɔː.tʃuːn/" },
+        { w: "priority", lvl: "b2", en: "more important thing", vn: "ưu tiên", syn: "precedence", ipa: "/praɪˈɒr.ə.ti/" },
+        { w: "cautiously optimistic", lvl: "c1", en: "hopeful but careful", vn: "lạc quan thận trọng", syn: "guarded hope", ipa: "phrase" },
+        { w: "degradation", lvl: "c1", en: "deterioration", vn: "suy thoái", syn: "decline", ipa: "/ˌdeɡ.rəˈdeɪ.ʃən/" },
+        { w: "rapid", lvl: "b2", en: "very quick", vn: "nhanh chóng", syn: "fast", ipa: "/ˈræp.ɪd/" },
+        { w: "impression", lvl: "b1", en: "opinion", vn: "ấn tượng", syn: "feeling", ipa: "/ɪmˈpreʃ.ən/" }
+    ];
+
+    const tbodyElem = document.getElementById("vocab-table-body");
+    if (tbodyElem) {
+        vocabulary.forEach(item => {
+            const badge = `<span class="level-badge" style="background:var(--${item.lvl}-color, #2c9c6e); color:white;">${item.lvl.toUpperCase()}</span>`;
+            tbodyElem.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color, #2c9c6e)">${item.w}</b> ${badge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+        });
+    }
+
+    // Tooltip logic
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        }
+        return `<b>🔍 ${wordKey}</b><br>Academic term (see vocabulary table)`;
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div'); div.className = 'dynamic-tooltip'; div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget; const word = target.getAttribute('data-word');
+        if (!word) return;
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(getTooltipContent(word), target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+    });
+
+    // ================= IELTS QUIZ (Questions 14–26) =================
+    const CORRECT = {
+        q14: "G", q15: "A", q16: "H", q17: "B",
+        q18: "carbon", q19: "fires", q20: "biodiversity", q21: "ditches", q22: "subsidence",
+        q23: "A", q24: "C", q25: "D", q26: "B"
+    };
+    let user = {
+        q14: "", q15: "", q16: "", q17: "",
+        q18: "", q19: "", q20: "", q21: "", q22: "",
+        q23: "", q24: "", q25: "", q26: ""
+    };
+    let submitted = false;
+
+    function getExplanation(questionId) {
+        const exps = {
+            14: "Paragraph G: 'essential that local people are involved... have clear rights' → benefit inhabitants.",
+            15: "Paragraph A: 'half of the world's wetlands have disappeared since 1990' → proportion lost.",
+            16: "Paragraph H: 'Awareness of the importance of wetlands is growing' → appreciating value.",
+            17: "Paragraph B: 'considerable religious, historical and archaeological value' → cultural significance.",
+            18: "Paragraph D: 'become net carbon emitters' → release carbon.",
+            19: "Paragraph D: 'increases the risk of forest fires'.",
+            20: "Paragraph D: 'extremely high biodiversity value being lost'.",
+            21: "Paragraph E: 'dig ditches... to drain water out'.",
+            22: "Paragraph E: 'process known as subsidence'.",
+            23: "Matthew McCartney (Paragraph G): 'essential that local people are involved'.",
+            24: "Marcel Silvius (Paragraph H): 'Different governments have different attitudes'.",
+            25: "Dave Tickner (Paragraph F): 'never met anybody who wanted to damage a wetland... effects come from people trying to make a living'.",
+            26: "Pieter van Eijk (Paragraph C): 'as simple as planting a few trees... projects isn't so much about money'."
+        };
+        return exps[questionId] || "Refer to passage.";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let html = '';
+
+        // 14–17: matching paragraph (radio buttons)
+        const paragraphs = ['A','B','C','D','E','F','G','H'];
+        const matchItems = [
+            { num: 14, text: "reference to the need to ensure that inhabitants of wetland regions continue to benefit from them" },
+            { num: 15, text: "the proportion of wetlands which have already been lost" },
+            { num: 16, text: "reference to the idea that people are beginning to appreciate the value of wetlands" },
+            { num: 17, text: "mention of the cultural significance of wetlands" }
+        ];
+        html += `<div class="quiz-card"><div class="section-title">📌 Questions 14–17</div>
+        <div class="instruction">Reading Passage has eight paragraphs <strong>A-H</strong>. Which paragraph contains the following information? Write the correct letter.</div>
+        <div class="table-wrapper"><table class="matching-table"><thead><tr><th>Question</th>${paragraphs.map(s => `<th>${s}</th>`).join('')}</td></thead><tbody>`;
+        for (let item of matchItems) {
+            html += `<tr><td class="question-cell"><strong>${item.num}.</strong> ${item.text}</td>`;
+            for (let s of paragraphs) {
+                const checked = (user[`q${item.num}`] === s);
+                html += `<td class="radio-cell"><input type="radio" name="q${item.num}" value="${s}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}></td>`;
+            }
+            html += `</tr>`;
+        }
+        html += `</tbody></table></div>`;
+        for (let item of matchItems) html += `<div id="exp-${item.num}" class="explanation-box"></div></div>`;
+
+        // 18–22: sentence completion (ONE WORD ONLY) – không placeholder
+        html += `<div class="quiz-card"><div class="section-title">✍️ Questions 18–22</div>
+        <div class="instruction">Complete the sentences below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer. Write your answers in boxes 18–22 on your answer sheet.</div>`;
+        html += `<div class="completion-card"><div class="completion-sentence"><strong>18.</strong> Peatlands which have been drained begin to release <span class="inline-blank"><input type="text" id="comp-18" value="${escapeHtml(user.q18)}" ${submitted ? 'disabled' : ''}></span> instead of storing it.</div><div id="exp-18" class="explanation-box"></div></div>`;
+        html += `<div class="completion-card"><div class="completion-sentence"><strong>19.</strong> Once peatland areas have been cleared, <span class="inline-blank"><input type="text" id="comp-19" value="${escapeHtml(user.q19)}" ${submitted ? 'disabled' : ''}></span> are more likely to occur.</div><div id="exp-19" class="explanation-box"></div></div>`;
+        html += `<div class="completion-card"><div class="completion-sentence"><strong>20.</strong> Clearing peatland forests to make way for oil palm plantations destroys the <span class="inline-blank"><input type="text" id="comp-20" value="${escapeHtml(user.q20)}" ${submitted ? 'disabled' : ''}></span> of the local environment.</div><div id="exp-20" class="explanation-box"></div></div>`;
+        html += `<div class="completion-card"><div class="completion-sentence"><strong>21.</strong> Water is drained out of peatlands through the <span class="inline-blank"><input type="text" id="comp-21" value="${escapeHtml(user.q21)}" ${submitted ? 'disabled' : ''}></span> which are created by logging companies.</div><div id="exp-21" class="explanation-box"></div></div>`;
+        html += `<div class="completion-card"><div class="completion-sentence"><strong>22.</strong> Draining peatlands leads to <span class="inline-blank"><input type="text" id="comp-22" value="${escapeHtml(user.q22)}" ${submitted ? 'disabled' : ''}></span> : a serious problem which can eventually result in coastal flooding and land loss.</div><div id="exp-22" class="explanation-box"></div></div></div>`;
+
+        // 23–26: matching experts (dropdown select)
+        const expertStatements = [
+            { num: 23, text: "Communities living in wetland regions must be included in discussions about the future of these areas." },
+            { num: 24, text: "Official policies towards wetlands vary from one nation to the next." },
+            { num: 25, text: "People cause harm to wetlands without having any intention to do so." },
+            { num: 26, text: "Initiatives to reverse environmental damage need not be complex." }
+        ];
+        html += `<div class="quiz-card"><div class="section-title">🎯 Questions 23–26</div>
+        <div class="instruction">Look at the following statements (Questions 23–26) and the list of experts below. Match each statement with the correct expert, A–D. Write the correct letter, A–D, in boxes 23–26 on your answer sheet.</div>
+        <div class="expert-ref" style="background:#f1f5f9; padding:8px 12px; border-radius:40px; margin-bottom:16px; font-size:0.7rem;">
+            <strong>List of Experts</strong><br>
+            A – Matthew McCartney &nbsp;|&nbsp; B – Pieter van Eijk &nbsp;|&nbsp; C – Marcel Silvius &nbsp;|&nbsp; D – Dave Tickner
+        </div>`;
+        for (let st of expertStatements) {
+            const selected = user[`q${st.num}`] || "";
+            html += `<div class="people-match-item">
+                <div class="people-statement"><strong>${st.num}.</strong> ${st.text}</div>
+                <select class="people-select" data-q="${st.num}" id="exp-select-${st.num}" ${submitted ? 'disabled' : ''}>
+                    <option value="">-- Select letter --</option>
+                    <option value="A" ${selected === 'A' ? 'selected' : ''}>A. Matthew McCartney</option>
+                    <option value="B" ${selected === 'B' ? 'selected' : ''}>B. Pieter van Eijk</option>
+                    <option value="C" ${selected === 'C' ? 'selected' : ''}>C. Marcel Silvius</option>
+                    <option value="D" ${selected === 'D' ? 'selected' : ''}>D. Dave Tickner</option>
+                </select>
+            </div>
+            <div id="exp-${st.num}" class="explanation-box"></div>`;
+        }
+        html += `</div><button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        container.innerHTML = html;
+
+        if (!submitted) {
+            // Matching 14-17
+            for (let i = 14; i <= 17; i++) {
+                document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.addEventListener('change', (e) => { if(e.target.checked) user[`q${i}`] = e.target.value; }));
+            }
+            // Completion 18-22
+            for (let i = 18; i <= 22; i++) {
+                const inp = document.getElementById(`comp-${i}`);
+                if (inp) inp.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim(); });
+            }
+            // Dropdown 23-26
+            for (let i = 23; i <= 26; i++) {
+                const sel = document.getElementById(`exp-select-${i}`);
+                if (sel) sel.addEventListener('change', (e) => { user[`q${i}`] = e.target.value; });
+            }
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let total = 0;
+        for (let i = 14; i <= 17; i++) {
+            const isCorrect = (user[`q${i}`] === CORRECT[`q${i}`]);
+            if (isCorrect) total++;
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) {
+                exp.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${user[`q${i}`] || '—'} | Correct: ${CORRECT[`q${i}`]}<br><br>📖 ${getExplanation(i)}`;
+                exp.classList.add('show');
+            }
+        }
+        for (let i = 18; i <= 22; i++) {
+            let ans = user[`q${i}`] || "";
+            let norm = ans.trim().toLowerCase();
+            const correct = CORRECT[`q${i}`].toLowerCase();
+            let ok = (norm === correct);
+            if (ok) total++;
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) {
+                exp.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: "${ans || '(blank)'}" | Correct: "${CORRECT[`q${i}`]}"<br><br>📖 ${getExplanation(i)}`;
+                exp.classList.add('show');
+            }
+        }
+        for (let i = 23; i <= 26; i++) {
+            const isCorrect = (user[`q${i}`] === CORRECT[`q${i}`]);
+            if (isCorrect) total++;
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) {
+                exp.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${user[`q${i}`] || '—'} | Correct: ${CORRECT[`q${i}`]}<br><br>📖 ${getExplanation(i)}`;
+                exp.classList.add('show');
+            }
+        }
+        document.getElementById('scoreDisplay').innerText = `${total} / 13`;
+        document.querySelectorAll('input, select, button').forEach(el => { if (el.id !== 'resetQuizBtn') el.disabled = true; });
+        const sb = document.getElementById('submitBtn');
+        if (sb) sb.disabled = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        user = {
+            q14: "", q15: "", q16: "", q17: "",
+            q18: "", q19: "", q20: "", q21: "", q22: "",
+            q23: "", q24: "", q25: "", q26: ""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    function escapeHtml(str) { if (!str) return ""; return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
+
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetQuiz);
+    renderQuiz();
+</script>
+</body>
+</html>
